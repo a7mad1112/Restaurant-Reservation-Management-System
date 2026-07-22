@@ -1,0 +1,249 @@
+<ShowPlanXML xmlns="http://schemas.microsoft.com/sqlserver/2004/07/showplan" Version="1.599" Build="17.0.1000.7">
+  <BatchSequence>
+    <Batch>
+      <Statements>
+        <StmtSimple StatementText="SELECT&#xD;&#xA;    O.OrderID,&#xD;&#xA;    O.OrderDate,&#xD;&#xA;    O.TotalAmount AS OrderTotal,&#xD;&#xA;    OI.Quantity,&#xD;&#xA;    OI.Quantity * MI.Price AS SubTotal,&#xD;&#xA;    MI.Price AS ItemPrice,&#xD;&#xA;    MI.Name AS MenuItemName&#xD;&#xA;FROM Orders AS O&#xD;&#xA;INNER JOIN OrderItems AS OI&#xD;&#xA;    ON O.OrderID = OI.OrderID&#xD;&#xA;INNER JOIN MenuItems AS MI&#xD;&#xA;    ON OI.ItemID = MI.ItemID&#xD;&#xA;WHERE O.ReservationID = 2&#xD;&#xA;ORDER BY&#xD;&#xA;    O.OrderID,&#xD;&#xA;    MI.Name" StatementId="1" StatementCompId="1" StatementType="SELECT" StatementSqlHandle="0x0900CFD08399E58531E2E9B5828B01B088F50000000000000000000000000000000000000000000000000000" DatabaseContextSettingsId="3" ParentObjectId="0" StatementParameterizationType="0" RetrievedFromCache="true" StatementSubTreeCost="0.0648102" StatementEstRows="6.024" SecurityPolicyApplied="false" StatementOptmLevel="FULL" QueryHash="0x0812EBBE59F85519" QueryPlanHash="0x30EC09BC3CD098AD" StatementOptmEarlyAbortReason="GoodEnoughPlanFound" CardinalityEstimationModelVersion="170">
+          <StatementSetOptions QUOTED_IDENTIFIER="true" ARITHABORT="true" CONCAT_NULL_YIELDS_NULL="true" ANSI_NULLS="true" ANSI_PADDING="true" ANSI_WARNINGS="true" NUMERIC_ROUNDABORT="false"></StatementSetOptions>
+          <QueryPlan DegreeOfParallelism="1" MemoryGrant="1624" CachedPlanSize="72" CompileTime="45" CompileCPU="29" CompileMemory="616">
+            <MemoryGrantInfo SerialRequiredMemory="1536" SerialDesiredMemory="1624" RequiredMemory="1536" DesiredMemory="1624" RequestedMemory="1624" GrantWaitTime="0" MaxQueryMemory="2220600" GrantedMemory="1624" MaxUsedMemory="184"></MemoryGrantInfo>
+            <OptimizerHardwareDependentProperties EstimatedAvailableMemoryGrant="165303" EstimatedPagesCached="206629" EstimatedAvailableDegreeOfParallelism="10" MaxCompileMemory="9273480"></OptimizerHardwareDependentProperties>
+            <OptimizerStatsUsage>
+              <StatisticsInfo LastUpdate="2026-07-21T12:23:47.56" ModificationCount="0" SamplingPercent="100" Statistics="[PK__MenuItem__727E83EBACB5C862]" Table="[MenuItems]" Schema="[dbo]" Database="[RestaurantReservationDB]"></StatisticsInfo>
+              <StatisticsInfo LastUpdate="2026-07-21T12:26:25.17" ModificationCount="2" SamplingPercent="100" Statistics="[_WA_Sys_00000002_6477ECF3]" Table="[Orders]" Schema="[dbo]" Database="[RestaurantReservationDB]"></StatisticsInfo>
+              <StatisticsInfo LastUpdate="2026-07-21T12:26:24.96" ModificationCount="0" SamplingPercent="100" Statistics="[_WA_Sys_00000002_693CA210]" Table="[OrderItems]" Schema="[dbo]" Database="[RestaurantReservationDB]"></StatisticsInfo>
+              <StatisticsInfo LastUpdate="2026-07-21T12:26:24.97" ModificationCount="0" SamplingPercent="100" Statistics="[_WA_Sys_00000003_693CA210]" Table="[OrderItems]" Schema="[dbo]" Database="[RestaurantReservationDB]"></StatisticsInfo>
+              <StatisticsInfo LastUpdate="2026-07-21T12:23:47.55" ModificationCount="2" SamplingPercent="100" Statistics="[PK__Orders__C3905BAFCAA54F21]" Table="[Orders]" Schema="[dbo]" Database="[RestaurantReservationDB]"></StatisticsInfo>
+            </OptimizerStatsUsage>
+            <WaitStats>
+              <Wait WaitType="PAGEIOLATCH_SH" WaitTimeMs="2" WaitCount="11"></Wait>
+            </WaitStats>
+            <QueryTimeStats ElapsedTime="5" CpuTime="3"></QueryTimeStats>
+            <RelOp NodeId="0" PhysicalOp="Compute Scalar" LogicalOp="Compute Scalar" EstimateRows="6.024" EstimateIO="0" EstimateCPU="6.024e-07" AvgRowSize="158" EstimatedTotalSubtreeCost="0.0648102" Parallel="0" EstimateRebinds="0" EstimateRewinds="0" EstimatedExecutionMode="Row">
+              <OutputList>
+                <ColumnReference Database="[RestaurantReservationDB]" Schema="[dbo]" Table="[Orders]" Alias="[O]" Column="OrderID"></ColumnReference>
+                <ColumnReference Database="[RestaurantReservationDB]" Schema="[dbo]" Table="[Orders]" Alias="[O]" Column="OrderDate"></ColumnReference>
+                <ColumnReference Database="[RestaurantReservationDB]" Schema="[dbo]" Table="[Orders]" Alias="[O]" Column="TotalAmount"></ColumnReference>
+                <ColumnReference Database="[RestaurantReservationDB]" Schema="[dbo]" Table="[OrderItems]" Alias="[OI]" Column="Quantity"></ColumnReference>
+                <ColumnReference Database="[RestaurantReservationDB]" Schema="[dbo]" Table="[MenuItems]" Alias="[MI]" Column="Name"></ColumnReference>
+                <ColumnReference Database="[RestaurantReservationDB]" Schema="[dbo]" Table="[MenuItems]" Alias="[MI]" Column="Price"></ColumnReference>
+                <ColumnReference Column="Expr1003"></ColumnReference>
+              </OutputList>
+              <ComputeScalar>
+                <DefinedValues>
+                  <DefinedValue>
+                    <ColumnReference Column="Expr1003"></ColumnReference>
+                    <ScalarOperator ScalarString="[Expr1004]*[RestaurantReservationDB].[dbo].[MenuItems].[Price] as [MI].[Price]">
+                      <Arithmetic Operation="MULT">
+                        <ScalarOperator>
+                          <Identifier>
+                            <ColumnReference Column="Expr1004"></ColumnReference>
+                          </Identifier>
+                        </ScalarOperator>
+                        <ScalarOperator>
+                          <Identifier>
+                            <ColumnReference Database="[RestaurantReservationDB]" Schema="[dbo]" Table="[MenuItems]" Alias="[MI]" Column="Price"></ColumnReference>
+                          </Identifier>
+                        </ScalarOperator>
+                      </Arithmetic>
+                    </ScalarOperator>
+                  </DefinedValue>
+                </DefinedValues>
+                <RelOp NodeId="1" PhysicalOp="Sort" LogicalOp="Sort" EstimateRows="6.024" EstimateIO="0.0112613" EstimateCPU="0.0001245" AvgRowSize="154" EstimatedTotalSubtreeCost="0.0648096" Parallel="0" EstimateRebinds="0" EstimateRewinds="0" EstimatedExecutionMode="Row">
+                  <OutputList>
+                    <ColumnReference Database="[RestaurantReservationDB]" Schema="[dbo]" Table="[Orders]" Alias="[O]" Column="OrderID"></ColumnReference>
+                    <ColumnReference Database="[RestaurantReservationDB]" Schema="[dbo]" Table="[Orders]" Alias="[O]" Column="OrderDate"></ColumnReference>
+                    <ColumnReference Database="[RestaurantReservationDB]" Schema="[dbo]" Table="[Orders]" Alias="[O]" Column="TotalAmount"></ColumnReference>
+                    <ColumnReference Database="[RestaurantReservationDB]" Schema="[dbo]" Table="[OrderItems]" Alias="[OI]" Column="Quantity"></ColumnReference>
+                    <ColumnReference Database="[RestaurantReservationDB]" Schema="[dbo]" Table="[MenuItems]" Alias="[MI]" Column="Name"></ColumnReference>
+                    <ColumnReference Database="[RestaurantReservationDB]" Schema="[dbo]" Table="[MenuItems]" Alias="[MI]" Column="Price"></ColumnReference>
+                    <ColumnReference Column="Expr1004"></ColumnReference>
+                  </OutputList>
+                  <MemoryFractions Input="0.363636" Output="1"></MemoryFractions>
+                  <RunTimeInformation>
+                    <RunTimeCountersPerThread Thread="0" ActualRows="6" Batches="0" ActualElapsedms="5" ActualCPUms="3" ActualScans="0" ActualLogicalReads="0" ActualPhysicalReads="0" ActualReadAheads="0" ActualLobLogicalReads="0" ActualLobPhysicalReads="0" ActualLobReadAheads="0" ActualRebinds="1" ActualRewinds="0" ActualEndOfScans="1" ActualExecutions="1" InputMemoryGrant="544" OutputMemoryGrant="216" UsedMemoryGrant="16" ActualExecutionMode="Row"></RunTimeCountersPerThread>
+                  </RunTimeInformation>
+                  <Sort Distinct="0">
+                    <OrderBy>
+                      <OrderByColumn Ascending="1">
+                        <ColumnReference Database="[RestaurantReservationDB]" Schema="[dbo]" Table="[Orders]" Alias="[O]" Column="OrderID"></ColumnReference>
+                      </OrderByColumn>
+                      <OrderByColumn Ascending="1">
+                        <ColumnReference Database="[RestaurantReservationDB]" Schema="[dbo]" Table="[MenuItems]" Alias="[MI]" Column="Name"></ColumnReference>
+                      </OrderByColumn>
+                    </OrderBy>
+                    <RelOp NodeId="2" PhysicalOp="Nested Loops" LogicalOp="Inner Join" EstimateRows="6.024" EstimateIO="0" EstimateCPU="2.51803e-05" AvgRowSize="154" EstimatedTotalSubtreeCost="0.0534238" Parallel="0" EstimateRebinds="0" EstimateRewinds="0" EstimatedExecutionMode="Row">
+                      <OutputList>
+                        <ColumnReference Database="[RestaurantReservationDB]" Schema="[dbo]" Table="[Orders]" Alias="[O]" Column="OrderID"></ColumnReference>
+                        <ColumnReference Database="[RestaurantReservationDB]" Schema="[dbo]" Table="[Orders]" Alias="[O]" Column="OrderDate"></ColumnReference>
+                        <ColumnReference Database="[RestaurantReservationDB]" Schema="[dbo]" Table="[Orders]" Alias="[O]" Column="TotalAmount"></ColumnReference>
+                        <ColumnReference Database="[RestaurantReservationDB]" Schema="[dbo]" Table="[OrderItems]" Alias="[OI]" Column="Quantity"></ColumnReference>
+                        <ColumnReference Database="[RestaurantReservationDB]" Schema="[dbo]" Table="[MenuItems]" Alias="[MI]" Column="Name"></ColumnReference>
+                        <ColumnReference Database="[RestaurantReservationDB]" Schema="[dbo]" Table="[MenuItems]" Alias="[MI]" Column="Price"></ColumnReference>
+                        <ColumnReference Column="Expr1004"></ColumnReference>
+                      </OutputList>
+                      <RunTimeInformation>
+                        <RunTimeCountersPerThread Thread="0" ActualRows="6" Batches="0" ActualElapsedms="5" ActualCPUms="3" ActualEndOfScans="1" ActualExecutions="1" ActualExecutionMode="Row"></RunTimeCountersPerThread>
+                      </RunTimeInformation>
+                      <NestedLoops Optimized="0">
+                        <OuterReferences>
+                          <ColumnReference Database="[RestaurantReservationDB]" Schema="[dbo]" Table="[OrderItems]" Alias="[OI]" Column="ItemID"></ColumnReference>
+                        </OuterReferences>
+                        <RelOp NodeId="3" PhysicalOp="Hash Match" LogicalOp="Inner Join" EstimateRows="6.024" EstimateIO="0" EstimateCPU="0.0246518" AvgRowSize="45" EstimatedTotalSubtreeCost="0.0382564" Parallel="0" EstimateRebinds="0" EstimateRewinds="0" EstimatedExecutionMode="Row">
+                          <OutputList>
+                            <ColumnReference Database="[RestaurantReservationDB]" Schema="[dbo]" Table="[Orders]" Alias="[O]" Column="OrderID"></ColumnReference>
+                            <ColumnReference Database="[RestaurantReservationDB]" Schema="[dbo]" Table="[Orders]" Alias="[O]" Column="OrderDate"></ColumnReference>
+                            <ColumnReference Database="[RestaurantReservationDB]" Schema="[dbo]" Table="[Orders]" Alias="[O]" Column="TotalAmount"></ColumnReference>
+                            <ColumnReference Database="[RestaurantReservationDB]" Schema="[dbo]" Table="[OrderItems]" Alias="[OI]" Column="ItemID"></ColumnReference>
+                            <ColumnReference Database="[RestaurantReservationDB]" Schema="[dbo]" Table="[OrderItems]" Alias="[OI]" Column="Quantity"></ColumnReference>
+                            <ColumnReference Column="Expr1004"></ColumnReference>
+                          </OutputList>
+                          <MemoryFractions Input="1" Output="0.636364"></MemoryFractions>
+                          <RunTimeInformation>
+                            <RunTimeCountersPerThread Thread="0" ActualRows="6" Batches="0" ActualElapsedms="4" ActualCPUms="3" ActualScans="0" ActualLogicalReads="0" ActualPhysicalReads="0" ActualReadAheads="0" ActualLobLogicalReads="0" ActualLobPhysicalReads="0" ActualLobReadAheads="0" ActualEndOfScans="1" ActualExecutions="1" InputMemoryGrant="1112" OutputMemoryGrant="1080" UsedMemoryGrant="176" ActualExecutionMode="Row"></RunTimeCountersPerThread>
+                          </RunTimeInformation>
+                          <Hash>
+                            <DefinedValues></DefinedValues>
+                            <HashKeysBuild>
+                              <ColumnReference Database="[RestaurantReservationDB]" Schema="[dbo]" Table="[Orders]" Alias="[O]" Column="OrderID"></ColumnReference>
+                            </HashKeysBuild>
+                            <HashKeysProbe>
+                              <ColumnReference Database="[RestaurantReservationDB]" Schema="[dbo]" Table="[OrderItems]" Alias="[OI]" Column="OrderID"></ColumnReference>
+                            </HashKeysProbe>
+                            <RelOp NodeId="4" PhysicalOp="Clustered Index Scan" LogicalOp="Clustered Index Scan" EstimateRows="2.008" EstimatedRowsRead="502" EstimateIO="0.00460648" EstimateCPU="0.0007092" AvgRowSize="32" EstimatedTotalSubtreeCost="0.00531568" TableCardinality="502" Parallel="0" EstimateRebinds="0" EstimateRewinds="0" EstimatedExecutionMode="Row">
+                              <OutputList>
+                                <ColumnReference Database="[RestaurantReservationDB]" Schema="[dbo]" Table="[Orders]" Alias="[O]" Column="OrderID"></ColumnReference>
+                                <ColumnReference Database="[RestaurantReservationDB]" Schema="[dbo]" Table="[Orders]" Alias="[O]" Column="OrderDate"></ColumnReference>
+                                <ColumnReference Database="[RestaurantReservationDB]" Schema="[dbo]" Table="[Orders]" Alias="[O]" Column="TotalAmount"></ColumnReference>
+                              </OutputList>
+                              <RunTimeInformation>
+                                <RunTimeCountersPerThread Thread="0" ActualRows="2" Batches="0" ActualElapsedms="2" ActualCPUms="1" ActualScans="1" ActualLogicalReads="5" ActualPhysicalReads="1" ActualReadAheads="3" ActualLobLogicalReads="0" ActualLobPhysicalReads="0" ActualLobReadAheads="0" ActualRowsRead="502" ActualEndOfScans="1" ActualExecutions="1" ActualExecutionMode="Row"></RunTimeCountersPerThread>
+                              </RunTimeInformation>
+                              <IndexScan Ordered="0" ForcedIndex="0" ForceScan="0" NoExpandHint="0" Storage="RowStore">
+                                <DefinedValues>
+                                  <DefinedValue>
+                                    <ColumnReference Database="[RestaurantReservationDB]" Schema="[dbo]" Table="[Orders]" Alias="[O]" Column="OrderID"></ColumnReference>
+                                  </DefinedValue>
+                                  <DefinedValue>
+                                    <ColumnReference Database="[RestaurantReservationDB]" Schema="[dbo]" Table="[Orders]" Alias="[O]" Column="OrderDate"></ColumnReference>
+                                  </DefinedValue>
+                                  <DefinedValue>
+                                    <ColumnReference Database="[RestaurantReservationDB]" Schema="[dbo]" Table="[Orders]" Alias="[O]" Column="TotalAmount"></ColumnReference>
+                                  </DefinedValue>
+                                </DefinedValues>
+                                <Object Database="[RestaurantReservationDB]" Schema="[dbo]" Table="[Orders]" Index="[PK__Orders__C3905BAFCAA54F21]" Alias="[O]" IndexKind="Clustered" Storage="RowStore"></Object>
+                                <Predicate>
+                                  <ScalarOperator ScalarString="[RestaurantReservationDB].[dbo].[Orders].[ReservationID] as [O].[ReservationID]=(2)">
+                                    <Compare CompareOp="EQ">
+                                      <ScalarOperator>
+                                        <Identifier>
+                                          <ColumnReference Database="[RestaurantReservationDB]" Schema="[dbo]" Table="[Orders]" Alias="[O]" Column="ReservationID"></ColumnReference>
+                                        </Identifier>
+                                      </ScalarOperator>
+                                      <ScalarOperator>
+                                        <Const ConstValue="(2)"></Const>
+                                      </ScalarOperator>
+                                    </Compare>
+                                  </ScalarOperator>
+                                </Predicate>
+                              </IndexScan>
+                            </RelOp>
+                            <RelOp NodeId="5" PhysicalOp="Compute Scalar" LogicalOp="Compute Scalar" EstimateRows="1500" EstimateIO="0" EstimateCPU="0.00015" AvgRowSize="28" EstimatedTotalSubtreeCost="0.00804496" Parallel="0" EstimateRebinds="0" EstimateRewinds="0" EstimatedExecutionMode="Row">
+                              <OutputList>
+                                <ColumnReference Database="[RestaurantReservationDB]" Schema="[dbo]" Table="[OrderItems]" Alias="[OI]" Column="OrderID"></ColumnReference>
+                                <ColumnReference Database="[RestaurantReservationDB]" Schema="[dbo]" Table="[OrderItems]" Alias="[OI]" Column="ItemID"></ColumnReference>
+                                <ColumnReference Database="[RestaurantReservationDB]" Schema="[dbo]" Table="[OrderItems]" Alias="[OI]" Column="Quantity"></ColumnReference>
+                                <ColumnReference Column="Expr1004"></ColumnReference>
+                              </OutputList>
+                              <ComputeScalar>
+                                <DefinedValues>
+                                  <DefinedValue>
+                                    <ColumnReference Column="Expr1004"></ColumnReference>
+                                    <ScalarOperator ScalarString="CONVERT_IMPLICIT(decimal(10,0),[RestaurantReservationDB].[dbo].[OrderItems].[Quantity] as [OI].[Quantity],0)">
+                                      <Convert DataType="decimal" Precision="10" Scale="0" Style="0" Implicit="1">
+                                        <ScalarOperator>
+                                          <Identifier>
+                                            <ColumnReference Database="[RestaurantReservationDB]" Schema="[dbo]" Table="[OrderItems]" Alias="[OI]" Column="Quantity"></ColumnReference>
+                                          </Identifier>
+                                        </ScalarOperator>
+                                      </Convert>
+                                    </ScalarOperator>
+                                  </DefinedValue>
+                                </DefinedValues>
+                                <RelOp NodeId="6" PhysicalOp="Clustered Index Scan" LogicalOp="Clustered Index Scan" EstimateRows="1500" EstimatedRowsRead="1500" EstimateIO="0.00608796" EstimateCPU="0.001807" AvgRowSize="19" EstimatedTotalSubtreeCost="0.00789496" TableCardinality="1500" Parallel="0" EstimateRebinds="0" EstimateRewinds="0" EstimatedExecutionMode="Row">
+                                  <OutputList>
+                                    <ColumnReference Database="[RestaurantReservationDB]" Schema="[dbo]" Table="[OrderItems]" Alias="[OI]" Column="OrderID"></ColumnReference>
+                                    <ColumnReference Database="[RestaurantReservationDB]" Schema="[dbo]" Table="[OrderItems]" Alias="[OI]" Column="ItemID"></ColumnReference>
+                                    <ColumnReference Database="[RestaurantReservationDB]" Schema="[dbo]" Table="[OrderItems]" Alias="[OI]" Column="Quantity"></ColumnReference>
+                                  </OutputList>
+                                  <RunTimeInformation>
+                                    <RunTimeCountersPerThread Thread="0" ActualRows="1500" Batches="0" ActualElapsedms="1" ActualCPUms="1" ActualScans="1" ActualLogicalReads="7" ActualPhysicalReads="1" ActualReadAheads="5" ActualLobLogicalReads="0" ActualLobPhysicalReads="0" ActualLobReadAheads="0" ActualRowsRead="1500" ActualEndOfScans="1" ActualExecutions="1" ActualExecutionMode="Row"></RunTimeCountersPerThread>
+                                  </RunTimeInformation>
+                                  <IndexScan Ordered="0" ForcedIndex="0" ForceScan="0" NoExpandHint="0" Storage="RowStore">
+                                    <DefinedValues>
+                                      <DefinedValue>
+                                        <ColumnReference Database="[RestaurantReservationDB]" Schema="[dbo]" Table="[OrderItems]" Alias="[OI]" Column="OrderID"></ColumnReference>
+                                      </DefinedValue>
+                                      <DefinedValue>
+                                        <ColumnReference Database="[RestaurantReservationDB]" Schema="[dbo]" Table="[OrderItems]" Alias="[OI]" Column="ItemID"></ColumnReference>
+                                      </DefinedValue>
+                                      <DefinedValue>
+                                        <ColumnReference Database="[RestaurantReservationDB]" Schema="[dbo]" Table="[OrderItems]" Alias="[OI]" Column="Quantity"></ColumnReference>
+                                      </DefinedValue>
+                                    </DefinedValues>
+                                    <Object Database="[RestaurantReservationDB]" Schema="[dbo]" Table="[OrderItems]" Index="[PK__OrderIte__57ED06A19D98F9B8]" Alias="[OI]" IndexKind="Clustered" Storage="RowStore"></Object>
+                                  </IndexScan>
+                                </RelOp>
+                              </ComputeScalar>
+                            </RelOp>
+                          </Hash>
+                        </RelOp>
+                        <RelOp NodeId="7" PhysicalOp="Clustered Index Seek" LogicalOp="Clustered Index Seek" EstimateRows="1" EstimatedRowsRead="1" EstimateIO="0.003125" EstimateCPU="0.0001581" AvgRowSize="120" EstimatedTotalSubtreeCost="0.0151422" TableCardinality="1000" Parallel="0" EstimateRebinds="5.0212" EstimateRewinds="0.00279525" EstimatedExecutionMode="Row">
+                          <OutputList>
+                            <ColumnReference Database="[RestaurantReservationDB]" Schema="[dbo]" Table="[MenuItems]" Alias="[MI]" Column="Name"></ColumnReference>
+                            <ColumnReference Database="[RestaurantReservationDB]" Schema="[dbo]" Table="[MenuItems]" Alias="[MI]" Column="Price"></ColumnReference>
+                          </OutputList>
+                          <RunTimeInformation>
+                            <RunTimeCountersPerThread Thread="0" ActualRows="6" Batches="0" ActualElapsedms="1" ActualCPUms="0" ActualScans="0" ActualLogicalReads="12" ActualPhysicalReads="7" ActualReadAheads="0" ActualLobLogicalReads="0" ActualLobPhysicalReads="0" ActualLobReadAheads="0" ActualRowsRead="6" ActualEndOfScans="0" ActualExecutions="6" ActualExecutionMode="Row"></RunTimeCountersPerThread>
+                          </RunTimeInformation>
+                          <IndexScan Ordered="1" ScanDirection="FORWARD" ForcedIndex="0" ForceSeek="0" ForceScan="0" NoExpandHint="0" Storage="RowStore">
+                            <DefinedValues>
+                              <DefinedValue>
+                                <ColumnReference Database="[RestaurantReservationDB]" Schema="[dbo]" Table="[MenuItems]" Alias="[MI]" Column="Name"></ColumnReference>
+                              </DefinedValue>
+                              <DefinedValue>
+                                <ColumnReference Database="[RestaurantReservationDB]" Schema="[dbo]" Table="[MenuItems]" Alias="[MI]" Column="Price"></ColumnReference>
+                              </DefinedValue>
+                            </DefinedValues>
+                            <Object Database="[RestaurantReservationDB]" Schema="[dbo]" Table="[MenuItems]" Index="[PK__MenuItem__727E83EBACB5C862]" Alias="[MI]" IndexKind="Clustered" Storage="RowStore"></Object>
+                            <SeekPredicates>
+                              <SeekPredicateNew>
+                                <SeekKeys>
+                                  <Prefix ScanType="EQ">
+                                    <RangeColumns>
+                                      <ColumnReference Database="[RestaurantReservationDB]" Schema="[dbo]" Table="[MenuItems]" Alias="[MI]" Column="ItemID"></ColumnReference>
+                                    </RangeColumns>
+                                    <RangeExpressions>
+                                      <ScalarOperator ScalarString="[RestaurantReservationDB].[dbo].[OrderItems].[ItemID] as [OI].[ItemID]">
+                                        <Identifier>
+                                          <ColumnReference Database="[RestaurantReservationDB]" Schema="[dbo]" Table="[OrderItems]" Alias="[OI]" Column="ItemID"></ColumnReference>
+                                        </Identifier>
+                                      </ScalarOperator>
+                                    </RangeExpressions>
+                                  </Prefix>
+                                </SeekKeys>
+                              </SeekPredicateNew>
+                            </SeekPredicates>
+                          </IndexScan>
+                        </RelOp>
+                      </NestedLoops>
+                    </RelOp>
+                  </Sort>
+                </RelOp>
+              </ComputeScalar>
+            </RelOp>
+          </QueryPlan>
+        </StmtSimple>
+      </Statements>
+    </Batch>
+  </BatchSequence>
+</ShowPlanXML>
