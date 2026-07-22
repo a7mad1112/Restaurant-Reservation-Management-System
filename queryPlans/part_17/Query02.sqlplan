@@ -1,0 +1,231 @@
+<ShowPlanXML xmlns="http://schemas.microsoft.com/sqlserver/2004/07/showplan" Version="1.599" Build="17.0.1000.7">
+  <BatchSequence>
+    <Batch>
+      <Statements>
+        <StmtSimple StatementText="WITH ReservationOrderCounts AS (&#xD;&#xA;    SELECT&#xD;&#xA;        R.ReservationID,&#xD;&#xA;        R.ReservationDate,&#xD;&#xA;        R.PartySize,&#xD;&#xA;        COUNT(O.OrderID) AS OrderCount&#xD;&#xA;    FROM Reservations AS R&#xD;&#xA;    INNER JOIN Orders AS O&#xD;&#xA;        ON R.ReservationID = O.ReservationID&#xD;&#xA;    GROUP BY&#xD;&#xA;        R.ReservationID,&#xD;&#xA;        R.ReservationDate,&#xD;&#xA;        R.PartySize&#xD;&#xA;)&#xD;&#xA;SELECT *&#xD;&#xA;FROM ReservationOrderCounts&#xD;&#xA;WHERE OrderCount &gt;= 2&#xD;&#xA;ORDER BY OrderCount DESC" StatementId="1" StatementCompId="1" StatementType="SELECT" StatementSqlHandle="0x09005D6A197588E34F795CFBD3E85F84C9400000000000000000000000000000000000000000000000000000" DatabaseContextSettingsId="3" ParentObjectId="0" StatementParameterizationType="0" RetrievedFromCache="true" StatementSubTreeCost="0.050701" StatementEstRows="167.373" SecurityPolicyApplied="false" StatementOptmLevel="FULL" QueryHash="0x60493FA856BF8510" QueryPlanHash="0x5F0D715E0BDED537" StatementOptmEarlyAbortReason="GoodEnoughPlanFound" CardinalityEstimationModelVersion="170">
+          <StatementSetOptions QUOTED_IDENTIFIER="true" ARITHABORT="true" CONCAT_NULL_YIELDS_NULL="true" ANSI_NULLS="true" ANSI_PADDING="true" ANSI_WARNINGS="true" NUMERIC_ROUNDABORT="false"></StatementSetOptions>
+          <QueryPlan DegreeOfParallelism="1" MemoryGrant="1120" CachedPlanSize="40" CompileTime="54" CompileCPU="35" CompileMemory="440">
+            <MemoryGrantInfo SerialRequiredMemory="1024" SerialDesiredMemory="1120" RequiredMemory="1024" DesiredMemory="1120" RequestedMemory="1120" GrantWaitTime="0" MaxQueryMemory="2224368" GrantedMemory="1120" MaxUsedMemory="40"></MemoryGrantInfo>
+            <OptimizerHardwareDependentProperties EstimatedAvailableMemoryGrant="165303" EstimatedPagesCached="206629" EstimatedAvailableDegreeOfParallelism="10" MaxCompileMemory="9285480"></OptimizerHardwareDependentProperties>
+            <OptimizerStatsUsage>
+              <StatisticsInfo LastUpdate="2026-07-21T12:26:25.17" ModificationCount="2" SamplingPercent="100" Statistics="[_WA_Sys_00000002_6477ECF3]" Table="[Orders]" Schema="[dbo]" Database="[RestaurantReservationDB]"></StatisticsInfo>
+              <StatisticsInfo LastUpdate="2026-07-21T12:23:38.98" ModificationCount="0" SamplingPercent="100" Statistics="[PK__Reservat__B7EE5F04A006FC99]" Table="[Reservations]" Schema="[dbo]" Database="[RestaurantReservationDB]"></StatisticsInfo>
+            </OptimizerStatsUsage>
+            <WaitStats>
+              <Wait WaitType="PAGEIOLATCH_SH" WaitTimeMs="1" WaitCount="6"></Wait>
+            </WaitStats>
+            <QueryTimeStats ElapsedTime="5" CpuTime="4"></QueryTimeStats>
+            <RelOp NodeId="0" PhysicalOp="Sort" LogicalOp="Sort" EstimateRows="167.373" EstimateIO="0.0112613" EstimateCPU="0.00202876" AvgRowSize="27" EstimatedTotalSubtreeCost="0.050701" Parallel="0" EstimateRebinds="0" EstimateRewinds="0" EstimatedExecutionMode="Row">
+              <OutputList>
+                <ColumnReference Database="[RestaurantReservationDB]" Schema="[dbo]" Table="[Reservations]" Alias="[R]" Column="ReservationID"></ColumnReference>
+                <ColumnReference Database="[RestaurantReservationDB]" Schema="[dbo]" Table="[Reservations]" Alias="[R]" Column="ReservationDate"></ColumnReference>
+                <ColumnReference Database="[RestaurantReservationDB]" Schema="[dbo]" Table="[Reservations]" Alias="[R]" Column="PartySize"></ColumnReference>
+                <ColumnReference Column="Expr1002"></ColumnReference>
+              </OutputList>
+              <MemoryFractions Input="0.333333" Output="1"></MemoryFractions>
+              <RunTimeInformation>
+                <RunTimeCountersPerThread Thread="0" ActualRows="124" Batches="0" ActualElapsedms="5" ActualCPUms="3" ActualScans="0" ActualLogicalReads="0" ActualPhysicalReads="0" ActualReadAheads="0" ActualLobLogicalReads="0" ActualLobPhysicalReads="0" ActualLobReadAheads="0" ActualRebinds="1" ActualRewinds="0" ActualEndOfScans="1" ActualExecutions="1" InputMemoryGrant="544" OutputMemoryGrant="224" UsedMemoryGrant="16" ActualExecutionMode="Row"></RunTimeCountersPerThread>
+              </RunTimeInformation>
+              <Sort Distinct="0">
+                <OrderBy>
+                  <OrderByColumn Ascending="0">
+                    <ColumnReference Column="Expr1002"></ColumnReference>
+                  </OrderByColumn>
+                </OrderBy>
+                <RelOp NodeId="1" PhysicalOp="Filter" LogicalOp="Filter" EstimateRows="167.373" EstimateIO="0" EstimateCPU="0.00016464" AvgRowSize="27" EstimatedTotalSubtreeCost="0.037411" Parallel="0" EstimateRebinds="0" EstimateRewinds="0" EstimatedExecutionMode="Row">
+                  <OutputList>
+                    <ColumnReference Database="[RestaurantReservationDB]" Schema="[dbo]" Table="[Reservations]" Alias="[R]" Column="ReservationID"></ColumnReference>
+                    <ColumnReference Database="[RestaurantReservationDB]" Schema="[dbo]" Table="[Reservations]" Alias="[R]" Column="ReservationDate"></ColumnReference>
+                    <ColumnReference Database="[RestaurantReservationDB]" Schema="[dbo]" Table="[Reservations]" Alias="[R]" Column="PartySize"></ColumnReference>
+                    <ColumnReference Column="Expr1002"></ColumnReference>
+                  </OutputList>
+                  <RunTimeInformation>
+                    <RunTimeCountersPerThread Thread="0" ActualRows="124" Batches="0" ActualElapsedms="5" ActualCPUms="3" ActualEndOfScans="1" ActualExecutions="1" ActualExecutionMode="Row"></RunTimeCountersPerThread>
+                  </RunTimeInformation>
+                  <Filter StartupExpression="0">
+                    <RelOp NodeId="2" PhysicalOp="Compute Scalar" LogicalOp="Compute Scalar" EstimateRows="343" EstimateIO="0" EstimateCPU="0" AvgRowSize="27" EstimatedTotalSubtreeCost="0.0372463" Parallel="0" EstimateRebinds="0" EstimateRewinds="0" EstimatedExecutionMode="Row">
+                      <OutputList>
+                        <ColumnReference Database="[RestaurantReservationDB]" Schema="[dbo]" Table="[Reservations]" Alias="[R]" Column="ReservationID"></ColumnReference>
+                        <ColumnReference Database="[RestaurantReservationDB]" Schema="[dbo]" Table="[Reservations]" Alias="[R]" Column="ReservationDate"></ColumnReference>
+                        <ColumnReference Database="[RestaurantReservationDB]" Schema="[dbo]" Table="[Reservations]" Alias="[R]" Column="PartySize"></ColumnReference>
+                        <ColumnReference Column="Expr1002"></ColumnReference>
+                      </OutputList>
+                      <ComputeScalar>
+                        <DefinedValues>
+                          <DefinedValue>
+                            <ColumnReference Column="Expr1002"></ColumnReference>
+                            <ScalarOperator ScalarString="CONVERT_IMPLICIT(int,[Expr1005],0)">
+                              <Convert DataType="int" Style="0" Implicit="1">
+                                <ScalarOperator>
+                                  <Identifier>
+                                    <ColumnReference Column="Expr1005"></ColumnReference>
+                                  </Identifier>
+                                </ScalarOperator>
+                              </Convert>
+                            </ScalarOperator>
+                          </DefinedValue>
+                        </DefinedValues>
+                        <RelOp NodeId="3" PhysicalOp="Stream Aggregate" LogicalOp="Aggregate" EstimateRows="343" EstimateIO="0" EstimateCPU="0.0004727" AvgRowSize="27" EstimatedTotalSubtreeCost="0.0372463" Parallel="0" EstimateRebinds="0" EstimateRewinds="0" EstimatedExecutionMode="Row">
+                          <OutputList>
+                            <ColumnReference Database="[RestaurantReservationDB]" Schema="[dbo]" Table="[Reservations]" Alias="[R]" Column="ReservationID"></ColumnReference>
+                            <ColumnReference Database="[RestaurantReservationDB]" Schema="[dbo]" Table="[Reservations]" Alias="[R]" Column="ReservationDate"></ColumnReference>
+                            <ColumnReference Database="[RestaurantReservationDB]" Schema="[dbo]" Table="[Reservations]" Alias="[R]" Column="PartySize"></ColumnReference>
+                            <ColumnReference Column="Expr1005"></ColumnReference>
+                          </OutputList>
+                          <RunTimeInformation>
+                            <RunTimeCountersPerThread Thread="0" ActualRows="343" Batches="0" ActualElapsedms="4" ActualCPUms="3" ActualEndOfScans="1" ActualExecutions="1" ActualExecutionMode="Row"></RunTimeCountersPerThread>
+                          </RunTimeInformation>
+                          <StreamAggregate>
+                            <DefinedValues>
+                              <DefinedValue>
+                                <ColumnReference Column="Expr1005"></ColumnReference>
+                                <ScalarOperator ScalarString="Count(*)">
+                                  <Aggregate AggType="countstar" Distinct="0"></Aggregate>
+                                </ScalarOperator>
+                              </DefinedValue>
+                              <DefinedValue>
+                                <ColumnReference Database="[RestaurantReservationDB]" Schema="[dbo]" Table="[Reservations]" Alias="[R]" Column="ReservationDate"></ColumnReference>
+                                <ScalarOperator ScalarString="ANY([RestaurantReservationDB].[dbo].[Reservations].[ReservationDate] as [R].[ReservationDate])">
+                                  <Aggregate Distinct="0" AggType="ANY">
+                                    <ScalarOperator>
+                                      <Identifier>
+                                        <ColumnReference Database="[RestaurantReservationDB]" Schema="[dbo]" Table="[Reservations]" Alias="[R]" Column="ReservationDate"></ColumnReference>
+                                      </Identifier>
+                                    </ScalarOperator>
+                                  </Aggregate>
+                                </ScalarOperator>
+                              </DefinedValue>
+                              <DefinedValue>
+                                <ColumnReference Database="[RestaurantReservationDB]" Schema="[dbo]" Table="[Reservations]" Alias="[R]" Column="PartySize"></ColumnReference>
+                                <ScalarOperator ScalarString="ANY([RestaurantReservationDB].[dbo].[Reservations].[PartySize] as [R].[PartySize])">
+                                  <Aggregate Distinct="0" AggType="ANY">
+                                    <ScalarOperator>
+                                      <Identifier>
+                                        <ColumnReference Database="[RestaurantReservationDB]" Schema="[dbo]" Table="[Reservations]" Alias="[R]" Column="PartySize"></ColumnReference>
+                                      </Identifier>
+                                    </ScalarOperator>
+                                  </Aggregate>
+                                </ScalarOperator>
+                              </DefinedValue>
+                            </DefinedValues>
+                            <GroupBy>
+                              <ColumnReference Database="[RestaurantReservationDB]" Schema="[dbo]" Table="[Reservations]" Alias="[R]" Column="ReservationID"></ColumnReference>
+                            </GroupBy>
+                            <RelOp NodeId="4" PhysicalOp="Merge Join" LogicalOp="Inner Join" EstimateRows="502" EstimateIO="0" EstimateCPU="0.0077544" AvgRowSize="23" EstimatedTotalSubtreeCost="0.0367736" Parallel="0" EstimateRebinds="0" EstimateRewinds="0" EstimatedExecutionMode="Row">
+                              <OutputList>
+                                <ColumnReference Database="[RestaurantReservationDB]" Schema="[dbo]" Table="[Reservations]" Alias="[R]" Column="ReservationID"></ColumnReference>
+                                <ColumnReference Database="[RestaurantReservationDB]" Schema="[dbo]" Table="[Reservations]" Alias="[R]" Column="ReservationDate"></ColumnReference>
+                                <ColumnReference Database="[RestaurantReservationDB]" Schema="[dbo]" Table="[Reservations]" Alias="[R]" Column="PartySize"></ColumnReference>
+                              </OutputList>
+                              <RunTimeInformation>
+                                <RunTimeCountersPerThread Thread="0" ActualRows="502" Batches="0" ActualElapsedms="4" ActualCPUms="3" ActualScans="0" ActualLogicalReads="0" ActualPhysicalReads="0" ActualReadAheads="0" ActualLobLogicalReads="0" ActualLobPhysicalReads="0" ActualLobReadAheads="0" ActualEndOfScans="1" ActualExecutions="1" ActualExecutionMode="Row"></RunTimeCountersPerThread>
+                              </RunTimeInformation>
+                              <Merge ManyToMany="0">
+                                <InnerSideJoinColumns>
+                                  <ColumnReference Database="[RestaurantReservationDB]" Schema="[dbo]" Table="[Orders]" Alias="[O]" Column="ReservationID"></ColumnReference>
+                                </InnerSideJoinColumns>
+                                <OuterSideJoinColumns>
+                                  <ColumnReference Database="[RestaurantReservationDB]" Schema="[dbo]" Table="[Reservations]" Alias="[R]" Column="ReservationID"></ColumnReference>
+                                </OuterSideJoinColumns>
+                                <Residual>
+                                  <ScalarOperator ScalarString="[RestaurantReservationDB].[dbo].[Orders].[ReservationID] as [O].[ReservationID]=[RestaurantReservationDB].[dbo].[Reservations].[ReservationID] as [R].[ReservationID]">
+                                    <Compare CompareOp="EQ">
+                                      <ScalarOperator>
+                                        <Identifier>
+                                          <ColumnReference Database="[RestaurantReservationDB]" Schema="[dbo]" Table="[Orders]" Alias="[O]" Column="ReservationID"></ColumnReference>
+                                        </Identifier>
+                                      </ScalarOperator>
+                                      <ScalarOperator>
+                                        <Identifier>
+                                          <ColumnReference Database="[RestaurantReservationDB]" Schema="[dbo]" Table="[Reservations]" Alias="[R]" Column="ReservationID"></ColumnReference>
+                                        </Identifier>
+                                      </ScalarOperator>
+                                    </Compare>
+                                  </ScalarOperator>
+                                </Residual>
+                                <RelOp NodeId="5" PhysicalOp="Clustered Index Scan" LogicalOp="Clustered Index Scan" EstimateRows="500" EstimatedRowsRead="500" EstimateIO="0.00460648" EstimateCPU="0.000707" AvgRowSize="23" EstimatedTotalSubtreeCost="0.00531348" TableCardinality="500" Parallel="0" EstimateRebinds="0" EstimateRewinds="0" EstimatedExecutionMode="Row">
+                                  <OutputList>
+                                    <ColumnReference Database="[RestaurantReservationDB]" Schema="[dbo]" Table="[Reservations]" Alias="[R]" Column="ReservationID"></ColumnReference>
+                                    <ColumnReference Database="[RestaurantReservationDB]" Schema="[dbo]" Table="[Reservations]" Alias="[R]" Column="ReservationDate"></ColumnReference>
+                                    <ColumnReference Database="[RestaurantReservationDB]" Schema="[dbo]" Table="[Reservations]" Alias="[R]" Column="PartySize"></ColumnReference>
+                                  </OutputList>
+                                  <RunTimeInformation>
+                                    <RunTimeCountersPerThread Thread="0" ActualRows="499" Batches="0" ActualElapsedms="2" ActualCPUms="1" ActualScans="1" ActualLogicalReads="5" ActualPhysicalReads="1" ActualReadAheads="3" ActualLobLogicalReads="0" ActualLobPhysicalReads="0" ActualLobReadAheads="0" ActualRowsRead="499" ActualEndOfScans="0" ActualExecutions="1" ActualExecutionMode="Row"></RunTimeCountersPerThread>
+                                  </RunTimeInformation>
+                                  <IndexScan Ordered="1" ScanDirection="FORWARD" ForcedIndex="0" ForceSeek="0" ForceScan="0" NoExpandHint="0" Storage="RowStore">
+                                    <DefinedValues>
+                                      <DefinedValue>
+                                        <ColumnReference Database="[RestaurantReservationDB]" Schema="[dbo]" Table="[Reservations]" Alias="[R]" Column="ReservationID"></ColumnReference>
+                                      </DefinedValue>
+                                      <DefinedValue>
+                                        <ColumnReference Database="[RestaurantReservationDB]" Schema="[dbo]" Table="[Reservations]" Alias="[R]" Column="ReservationDate"></ColumnReference>
+                                      </DefinedValue>
+                                      <DefinedValue>
+                                        <ColumnReference Database="[RestaurantReservationDB]" Schema="[dbo]" Table="[Reservations]" Alias="[R]" Column="PartySize"></ColumnReference>
+                                      </DefinedValue>
+                                    </DefinedValues>
+                                    <Object Database="[RestaurantReservationDB]" Schema="[dbo]" Table="[Reservations]" Index="[PK__Reservat__B7EE5F04A006FC99]" Alias="[R]" IndexKind="Clustered" Storage="RowStore"></Object>
+                                  </IndexScan>
+                                </RelOp>
+                                <RelOp NodeId="6" PhysicalOp="Sort" LogicalOp="Sort" EstimateRows="502" EstimateIO="0.0112613" EstimateCPU="0.00712581" AvgRowSize="11" EstimatedTotalSubtreeCost="0.0237027" Parallel="0" EstimateRebinds="0" EstimateRewinds="0" EstimatedExecutionMode="Row">
+                                  <OutputList>
+                                    <ColumnReference Database="[RestaurantReservationDB]" Schema="[dbo]" Table="[Orders]" Alias="[O]" Column="ReservationID"></ColumnReference>
+                                  </OutputList>
+                                  <MemoryFractions Input="0.666667" Output="0.666667"></MemoryFractions>
+                                  <RunTimeInformation>
+                                    <RunTimeCountersPerThread Thread="0" ActualRows="502" Batches="0" ActualElapsedms="2" ActualCPUms="1" ActualScans="0" ActualLogicalReads="0" ActualPhysicalReads="0" ActualReadAheads="0" ActualLobLogicalReads="0" ActualLobPhysicalReads="0" ActualLobReadAheads="0" ActualRebinds="1" ActualRewinds="0" ActualEndOfScans="1" ActualExecutions="1" InputMemoryGrant="576" OutputMemoryGrant="192" UsedMemoryGrant="32" ActualExecutionMode="Row"></RunTimeCountersPerThread>
+                                  </RunTimeInformation>
+                                  <Sort Distinct="0">
+                                    <OrderBy>
+                                      <OrderByColumn Ascending="1">
+                                        <ColumnReference Database="[RestaurantReservationDB]" Schema="[dbo]" Table="[Orders]" Alias="[O]" Column="ReservationID"></ColumnReference>
+                                      </OrderByColumn>
+                                    </OrderBy>
+                                    <RelOp NodeId="7" PhysicalOp="Clustered Index Scan" LogicalOp="Clustered Index Scan" EstimateRows="502" EstimatedRowsRead="502" EstimateIO="0.00460648" EstimateCPU="0.0007092" AvgRowSize="11" EstimatedTotalSubtreeCost="0.00531568" TableCardinality="502" Parallel="0" EstimateRebinds="0" EstimateRewinds="0" EstimatedExecutionMode="Row">
+                                      <OutputList>
+                                        <ColumnReference Database="[RestaurantReservationDB]" Schema="[dbo]" Table="[Orders]" Alias="[O]" Column="ReservationID"></ColumnReference>
+                                      </OutputList>
+                                      <RunTimeInformation>
+                                        <RunTimeCountersPerThread Thread="0" ActualRows="502" Batches="0" ActualElapsedms="1" ActualCPUms="0" ActualScans="1" ActualLogicalReads="5" ActualPhysicalReads="1" ActualReadAheads="3" ActualLobLogicalReads="0" ActualLobPhysicalReads="0" ActualLobReadAheads="0" ActualRowsRead="502" ActualEndOfScans="1" ActualExecutions="1" ActualExecutionMode="Row"></RunTimeCountersPerThread>
+                                      </RunTimeInformation>
+                                      <IndexScan Ordered="0" ForcedIndex="0" ForceScan="0" NoExpandHint="0" Storage="RowStore">
+                                        <DefinedValues>
+                                          <DefinedValue>
+                                            <ColumnReference Database="[RestaurantReservationDB]" Schema="[dbo]" Table="[Orders]" Alias="[O]" Column="ReservationID"></ColumnReference>
+                                          </DefinedValue>
+                                        </DefinedValues>
+                                        <Object Database="[RestaurantReservationDB]" Schema="[dbo]" Table="[Orders]" Index="[PK__Orders__C3905BAFCAA54F21]" Alias="[O]" IndexKind="Clustered" Storage="RowStore"></Object>
+                                      </IndexScan>
+                                    </RelOp>
+                                  </Sort>
+                                </RelOp>
+                              </Merge>
+                            </RelOp>
+                          </StreamAggregate>
+                        </RelOp>
+                      </ComputeScalar>
+                    </RelOp>
+                    <Predicate>
+                      <ScalarOperator ScalarString="[Expr1002]&gt;=(2)">
+                        <Compare CompareOp="GE">
+                          <ScalarOperator>
+                            <Identifier>
+                              <ColumnReference Column="Expr1002"></ColumnReference>
+                            </Identifier>
+                          </ScalarOperator>
+                          <ScalarOperator>
+                            <Const ConstValue="(2)"></Const>
+                          </ScalarOperator>
+                        </Compare>
+                      </ScalarOperator>
+                    </Predicate>
+                  </Filter>
+                </RelOp>
+              </Sort>
+            </RelOp>
+          </QueryPlan>
+        </StmtSimple>
+      </Statements>
+    </Batch>
+  </BatchSequence>
+</ShowPlanXML>
